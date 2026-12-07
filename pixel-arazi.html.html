@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Pixel Arazi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f9;--sf:#fff;--sf2:#eef1f6;--fg:#0f172a;--mut:#64748b;--bd:#dfe4ec;--ac:#16a34a;--acl:#16a34a;--free:#5ec27f;--me:#3b82f6;--oth:#f59e0b;--lock:#a8b0bd;--sale:#facc15;--map:#cfd8e3;--sh:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);--r:14px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--sf:#131c2e;--sf2:#1a2438;--fg:#e6edf7;--mut:#8b9ab3;--bd:#24304a;--acl:#4ade80;--free:#3fae6a;--lock:#4b5568;--map:#0e1626;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.hd{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 12px;background:var(--sf);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Press Start 2P",monospace;font-size:11px}
+.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#34d399,#16a34a);display:grid;place-items:center;color:#fff;font-size:15px}
+.hr{display:flex;align-items:center;gap:10px;margin-left:auto}
+.bal{background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;order:3;width:100%}
+@media(min-width:900px){nav{order:0;width:auto}.hd{padding:12px 24px}}
+button{font:600 13px Inter,system-ui,sans-serif;padding:9px 14px;border:1px solid var(--bd);background:var(--sf);color:var(--fg);border-radius:10px;cursor:pointer;white-space:nowrap;transition:background .15s,transform .1s}
+button:hover{background:var(--sf2)}button:active{transform:scale(.97)}
+nav button{border:0;background:transparent;color:var(--mut)}nav button:hover{background:var(--sf2);color:var(--fg)}
+nav button.on,button.pri{background:var(--ac);color:#fff;border-color:transparent}
+nav button.on:hover,button.pri:hover{background:#15803d}
+button.bad{background:#ef4444;color:#fff;border-color:transparent}button.bad:hover{background:#dc2626}
+#view{display:block;max-width:1240px;margin:0 auto;padding:18px 14px 60px}
+@media(min-width:900px){#view{padding:22px 24px 60px}}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:18px 0 10px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin:0 0 14px}
+#view>.card,#view>h2{max-width:880px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
+.kpi span{color:var(--mut);font-size:12px}.kpi b{display:block;font-size:20px}.kpi .g{color:var(--acl)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.mappanel{margin:0}.side{position:sticky;top:84px}.sidecard{margin:0}.xbtn{display:none}
+@media(max-width:899px){.mapgrid{grid-template-columns:1fr}.side{display:none}.side.open{display:flex;position:fixed;inset:0;z-index:40;align-items:center;justify-content:center;background:rgba(0,0,0,.5);padding:16px}.side.open .sidecard{width:100%;max-width:380px;max-height:80vh;overflow:auto}.xbtn{display:inline-block;float:right}}
+.mapwrap{container-type:inline-size;max-width:860px;margin:0 auto}
+@media(min-width:900px){.mapwrap{max-height:calc(100vh - 250px);overflow:auto;border-radius:10px}}
+.map{display:grid;gap:2px;padding:6px;background:var(--map);border-radius:10px;grid-auto-flow:dense;grid-auto-rows:calc((100cqw - 50px)/20)}
+.t{background:var(--free);border-radius:3px;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;transition:filter .12s,transform .12s}
+.t:hover{filter:brightness(1.12);transform:scale(1.1);z-index:3}
+.t.me{background:var(--me)}.t.oth{background:var(--oth)}.t.lock{background:var(--lock);cursor:not-allowed;font-size:9px}.t.lock:hover{transform:none;filter:none}
+.t.sale::after{content:"";position:absolute;right:2px;top:2px;width:30%;height:30%;border-radius:50%;background:var(--sale);box-shadow:0 0 0 1.5px rgba(0,0,0,.4)}
+.t.big{border-radius:8px;font-size:clamp(18px,2.4vw,30px);background-image:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,0) 55%),repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 6px,transparent 6px 12px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 2px 8px rgba(0,0,0,.25)}
+.t.sel{outline:3px solid var(--fg);outline-offset:1px;z-index:4}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:12px;color:var(--mut)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+input{font:inherit;border:1px solid var(--bd);background:var(--sf2);color:var(--fg);padding:9px 10px;border-radius:10px;width:120px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--bd);padding:10px 0;flex-wrap:wrap}.row:last-child{border:0}
+.sm{font-size:12px;color:var(--mut)}.act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.wrap{overflow-x:auto}.wrap svg{max-width:640px}
+.offer{color:var(--acl);font-size:20px;font-weight:800;margin:2px 0}
+.price{font-size:28px;font-weight:800;color:var(--acl);margin:8px 0 2px}
+.badge{display:inline-block;background:var(--sf2);border:1px solid var(--bd);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600;margin:4px 4px 0 0}
+.empty{text-align:center;padding:30px 10px;color:var(--mut);font-size:30px}.empty p{font-size:13px;margin:8px 0}
+#tut{display:none}
+#tdim{position:fixed;z-index:50;border:3px solid #ffd93d;border-radius:8px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);pointer-events:none;animation:pulse 1s infinite}
+@keyframes pulse{50%{border-color:#fff}}
+#thand{position:fixed;z-index:52;font-size:30px;line-height:1;pointer-events:none;animation:tap .8s infinite}
+@keyframes tap{50%{transform:translateY(9px)}}
+#tbox{position:fixed;left:10px;right:10px;max-width:420px;margin:0 auto;z-index:53;background:var(--sf);color:var(--fg);border:1px solid var(--bd);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.4);padding:14px}
+#tbox .px{font-size:11px;opacity:.6;font-weight:700}
+</style></head><body>
+<header class="hd"><div class="brand"><span class="logo">▦</span>PIXEL ARAZİ</div><nav id="nav"></nav><div class="hr"><button onclick="tutGo(0)">❓ Rehber</button><div class="bal" id="bal"></div></div></header><main id="view"></main>
+<div id="tut"><div id="tdim"></div><div id="thand">👆</div><div id="tbox"></div></div>
+<script>
+var BOTS=["Ali","Ayşe","Mehmet","Zeynep","Burak"],FEE=0.02,KEY="pixelarazi_v5";
+var tab="map",sel=null,S=null,Z=22;
+var BICON={50:"🏰",20:"🏡",12:"⛲",8:"🌳"},BIGS=[[50,10,5,6,42],[20,5,4,2,10],[20,5,4,14,26],[20,5,4,13,66],[12,4,3,14,4],[12,4,3,3,26],[12,4,3,15,52],[12,4,3,2,44],[12,4,3,9,78],[8,4,2,8,2],[8,4,2,10,16],[8,4,2,17,14],[8,4,2,2,20],[8,4,2,9,30],[8,4,2,16,38],[8,4,2,3,56],[8,4,2,10,58],[8,4,2,17,74],[8,4,2,3,84]];
+function mkLands(){var L=[],id=0,i;
+ BIGS.forEach(function(g){L.push({id:id++,size:g[0],w:g[1],h:g[2],c:g[3],r:g[4],owner:null,locked:false,sale:null,paid:0})});
+ for(i=0;i<1500;i++)L.push({id:id++,size:1,w:1,h:1,owner:null,locked:i%5==4,sale:null,paid:0});return L}
+function val(l){return S.price*l.size}
+function fresh(){var L=mkLands();
+ var h=[],p=[10,10.8,11.5,12],now=Date.now();for(var k=0;k<4;k++){var d=new Date(now-(3-k)*864e5*7);h.push({d:d.getDate()+"."+(d.getMonth()+1),p:p[k]})}
+ return{price:12,hist:h,lands:L,offers:[],bal:1000,rev:0,tx:[],oid:1}}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S)S=fresh();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function f(n){return(+n).toFixed(2)+" USDT"}
+function unsold(){return S.lands.filter(function(l){return !l.owner&&!l.locked}).length}
+function soldOut(){return unsold()==0}
+function toast(m){alert(m)}
+function log(m){S.tx.unshift(new Date().toLocaleString("tr-TR")+" · "+m);S.tx=S.tx.slice(0,40)}
+function buyPrimary(id){var l=S.lands[id],p=val(l),fee=p*FEE,tot=p+fee;
+ if(S.bal<tot)return toast("Bakiye yetersiz. Gerekli: "+f(tot));
+ S.bal-=tot;S.rev+=fee;l.owner="me";l.paid=p;log("Arazi #"+(id+1)+" alındı: "+f(tot)+" (komisyon "+f(fee)+")");save();if(T>=0&&STEPS[T].wait=="buy")tutGo(T+1);else render()}
+function transfer(id,buyer,seller,price){var l=S.lands[id],fee=price*FEE;
+ if(buyer=="me"){if(S.bal<price+fee){toast("Bakiye yetersiz. Gerekli: "+f(price+fee));return false}S.bal-=price+fee}
+ if(seller=="me")S.bal+=price-fee;
+ S.rev+=fee*2;l.owner=buyer;l.sale=null;l.paid=price;
+ S.offers.forEach(function(o){if(o.land==id&&o.st=="bekliyor")o.st="iptal"});
+ log("Arazi #"+(id+1)+": "+seller.replace("me","Sen")+" → "+buyer.replace("me","Sen")+" "+f(price)+" (her iki taraftan %2 komisyon)");save();return true}
+function buySale(id){var l=S.lands[id];if(transfer(id,"me",l.owner,l.sale))render()}
+function listSale(id){var v=parseFloat(document.getElementById("sp").value);if(!(v>0))return toast("Geçerli fiyat gir");S.lands[id].sale=v;save();render()}
+function unlist(id){S.lands[id].sale=null;save();render()}
+function offer(id){var v=parseFloat(document.getElementById("op").value);if(!(v>0))return toast("Geçerli teklif gir");
+ if(S.offers.some(function(x){return x.land==id&&x.from=="me"&&x.st=="bekliyor"}))return toast("Bu araziye zaten bekleyen bir teklifin var.");var o={id:S.oid++,land:id,from:"me",to:S.lands[id].owner,price:v,st:"bekliyor"};S.offers.unshift(o);sel=null;tab="offers";save();render();
+ setTimeout(function(){if(o.st!="bekliyor")return;if(v>=val(S.lands[o.land])*0.95){if(!transfer(o.land,"me",o.to,v)){o.st="reddedildi";}else o.st="kabul"}else o.st="reddedildi";save();render()},2500)}
+function accept(oid){var o=S.offers.filter(function(x){return x.id==oid})[0];if(S.lands[o.land].owner!="me")return;
+ if(transfer(o.land,o.from,"me",o.price)){o.st="kabul";save();render()}}
+function reject(oid){S.offers.filter(function(x){return x.id==oid})[0].st="reddedildi";save();render()}
+function setPrice(){var v=parseFloat(document.getElementById("np").value);if(!(v>0))return toast("Geçerli fiyat gir");
+ var d=new Date();S.hist.push({d:d.getDate()+"."+(d.getMonth()+1),p:v});S.price=v;log("Admin fiyatı güncelledi: "+f(v));save();render()}
+function demoFill(){S.lands.forEach(function(l){if(!l.owner&&!l.locked){l.owner=BOTS[Math.floor(Math.random()*5)];l.paid=val(l)}});save();render()}
+function demoOffer(){var m=S.lands.filter(function(l){return l.owner=="me"});if(!m.length)return toast("Önce bir arazin olmalı");
+ var l=m[Math.floor(Math.random()*m.length)];S.offers.unshift({id:S.oid++,land:l.id,from:BOTS[Math.floor(Math.random()*5)],to:"me",price:+(val(l)*(0.9+Math.random()*0.3)).toFixed(2),st:"bekliyor"});save();render()}
+function addBal(){S.bal+=500;save();render()}
+function resetAll(){if(confirm("Tüm demo verisi sıfırlansın mı?")){S=fresh();sel=null;save();render()}}
+function pick(id){if(S.lands[id].locked)return;sel=id;if(T>=0&&STEPS[T].wait=="pick")tutGo(T+1);else render()}
+var TABS=[["map","🗺️ Harita"],["sale","🏷️ Satılık"],["mine","🏡 Arazilerim"],["offers","📩 Teklifler"],["chart","📈 Grafik"],["admin","⚙️ Admin"]];
+function setTab(t){tab=t;if(T>=0&&STEPS[T].wait=="tab:"+t)tutGo(T+1);else render()}
+function detail(){
+ if(sel===null)return'<div class="empty">🗺️<p>Detay görmek için haritada bir araziye tıkla.</p><p class="sm">Desenli büyük kutular 8, 12, 20 ve 50 dönümlük özel arazilerdir.</p></div>';
+ var l=S.lands[sel],p=val(l),fee=p*FEE;
+ var h='<button class="xbtn" onclick="sel=null;render()">✕</button><div class="sm">ARAZİ #'+(sel+1)+'</div><div><span class="badge">'+l.size+' dönüm</span><span class="badge">'+(!l.owner?"Boş":l.owner=="me"?"Senin":l.owner)+'</span></div><div class="price">'+f(p)+'</div>';
+ if(!l.owner)h+='<div class="sm">+ %2 komisyon = '+f(p+fee)+'</div><div class="act"><button id="buyBtn" class="pri" onclick="buyPrimary('+sel+')">Satın al</button></div>';
+ else if(l.owner=="me"){h+='<div class="sm">Alış: '+f(l.paid)+'</div>';
+  if(soldOut())h+=l.sale?'<div class="act">Satışta: <b>'+f(l.sale)+'</b> <button class="bad" onclick="unlist('+sel+')">Satıştan çek</button></div>':'<div class="act"><input id="sp" type="number" step="0.01" value="'+p.toFixed(2)+'"><button class="pri" onclick="listSale('+sel+')">Satışa koy</button></div><div class="sm">Satışta alıcıdan ve senden %2 komisyon kesilir.</div>';
+  else h+='<div class="sm" style="margin-top:10px">Arazi alım-satımı, ilk satışlar tükenince açılır.</div>'}
+ else{h+='<div class="sm">Güncel değer</div>';
+  if(l.sale)h+='<div class="act">Satış fiyatı: <b>'+f(l.sale)+'</b> <button class="pri" onclick="buySale('+sel+')">Satın al ('+f(l.sale*(1+FEE))+')</button></div>';
+  if(soldOut())h+='<div class="act"><input id="op" type="number" step="0.01" value="'+p.toFixed(2)+'"><button onclick="offer('+sel+')">Teklif ver</button></div>';
+  else h+='<div class="sm" style="margin-top:10px">Teklif vermek, ilk satışlar tükenince açılır.</div>'}
+ return h}
+function mapView(){
+ var mine=S.lands.filter(function(l){return l.owner=="me"}).length,onsale=S.lands.filter(function(l){return l.sale}).length,lk=S.lands.filter(function(l){return l.locked}).length;
+ var h='<div class="kpis"><div class="kpi"><span>Boş arazi</span><b>'+unsold()+'</b></div><div class="kpi"><span>Satıştaki arazi</span><b>'+onsale+'</b></div><div class="kpi"><span>Arazilerim</span><b>'+mine+'</b></div><div class="kpi"><span>1 dönüm fiyatı</span><b class="g">'+f(S.price)+'</b></div></div>';
+ h+='<div class="mapgrid"><div class="card mappanel"><div class="leg"><span><i style="background:var(--free)"></i>Boş</span><span><i style="background:var(--me)"></i>Senin</span><span><i style="background:var(--oth)"></i>Başkası</span><span><i style="background:var(--lock)"></i>Kilitli ('+lk+')</span><span><i style="background:var(--sale);border-radius:50%"></i>Satılık</span></div><div class="mapwrap"><div class="map" style="grid-template-columns:repeat(20,1fr)">';
+ S.lands.forEach(function(l){var c="t"+(l.size>1?" big":" s")+(l.locked?" lock":l.owner=="me"?" me":l.owner?" oth":"")+(l.sale?" sale":"")+(sel==l.id?" sel":"");
+  h+='<div class="'+c+'"'+(l.size>1?' style="grid-column:'+l.c+'/span '+l.w+';grid-row:'+l.r+'/span '+l.h+'"':"")+' onclick="pick('+l.id+')">'+(l.locked?"🔒":l.size>1?BICON[l.size]:"")+'</div>'});
+ h+='</div></div></div><aside class="side'+(sel!==null?" open":"")+'" onclick="if(event.target==this){sel=null;render()}"><div class="card sidecard">'+detail()+'</div></aside></div>';
+ return h}
+function saleView(){var a=S.lands.filter(function(l){return l.sale});var h='<h2>SATILIK ARAZİLER</h2>';
+ if(unsold())h+='<div class="card sm">Şu an sistemden satış sürüyor: '+unsold()+' arazi boş, '+f(S.price)+' / dönüm.</div>';
+ if(!a.length)return h+'<div class="card sm">Satılık arazi yok.</div>';
+ h+='<div class="card">';a.forEach(function(l){h+='<div class="row"><span>#'+(l.id+1)+' · '+(l.owner=="me"?"Sen":l.owner)+'<div class="sm">Değer '+f(val(l))+'</div></span><span><b>'+f(l.sale)+'</b> '+(l.owner=="me"?"":'<button class="pri" onclick="buySale('+l.id+')">AL</button>')+'</span></div>'});return h+'</div>'}
+function mineView(){var a=S.lands.filter(function(l){return l.owner=="me"});var h='<h2>ARAZİLERİM ('+a.length+')</h2>';
+ if(!a.length)return h+'<div class="card sm">Henüz arazin yok. Haritadan satın al.</div>';
+ var tot=a.reduce(function(t,l){return t+val(l)},0);h+='<div class="card">Toplam değer: <b>'+f(tot)+'</b>';
+ a.forEach(function(l){var pl=val(l)-l.paid;h+='<div class="row"><span>#'+(l.id+1)+'<div class="sm">Alış '+f(l.paid)+(l.sale?" · satışta "+f(l.sale):"")+'</div></span><span style="color:'+(pl>=0?"#2e9d3a":"#e04444")+'">'+(pl>=0?"+":"")+pl.toFixed(2)+'</span></div>'});
+ return h+'</div>'}
+function offersView(){var inc=S.offers.filter(function(o){return o.to=="me"}),out=S.offers.filter(function(o){return o.from=="me"});
+ var h='<h2>GELEN TEKLİFLER</h2><div class="card">';
+ if(!inc.length)h+='<div class="sm">Gelen teklif yok.</div>';
+ inc.forEach(function(o){h+='<div class="row"><span>#'+(o.land+1)+' · '+o.from+'<div class="offer">'+f(o.price)+'</div><div class="sm">'+o.st+'</div></span>'+(o.st=="bekliyor"?'<span class="act"><button class="pri" onclick="accept('+o.id+')">KABUL</button><button class="bad" onclick="reject('+o.id+')">RED</button></span>':'')+'</div>'});
+ h+='</div><h2>GÖNDERDİKLERİM</h2><div class="card">';
+ if(!out.length)h+='<div class="sm">Gönderilen teklif yok.</div>';
+ out.forEach(function(o){h+='<div class="row"><span>#'+(o.land+1)+' → '+o.to+'<div class="sm">'+f(o.price)+'</div></span><b>'+o.st+'</b></div>'});
+ return h+'</div>'}
+function chartView(){var H=S.hist,W=420,Hh=300,L=46,R=16,T=24,B=34,ps=H.map(function(x){return x.p}),mx=Math.max.apply(null,ps),mn=Math.min.apply(null,ps);
+ var lo=Math.floor(mn*0.9),hi=Math.ceil(mx*1.1);if(hi<=lo)hi=lo+1;
+ function X(i){return L+i*(W-L-R)/Math.max(1,H.length-1)}function Y(v){return T+(hi-v)/(hi-lo)*(Hh-T-B)}
+ var s='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" style="display:block">';
+ for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4,y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="currentColor" opacity=".18"/><text x="'+(L-6)+'" y="'+(y+4)+'" font-size="13" text-anchor="end" fill="currentColor">'+v.toFixed(1)+'</text>'}
+ var pts=H.map(function(x,i){return X(i)+","+Y(x.p)}).join(" ");
+ s+='<polygon points="'+X(0)+","+Y(lo)+" "+pts+" "+X(H.length-1)+","+Y(lo)+'" fill="#4aa3ff" opacity=".2"/><polyline fill="none" stroke="#2f86e6" stroke-width="3" stroke-linejoin="round" points="'+pts+'"/>';
+ var step=H.length<=8?1:Math.ceil(H.length/6);
+ H.forEach(function(x,i){var last=i==H.length-1;s+='<circle cx="'+X(i)+'" cy="'+Y(x.p)+'" r="'+(last?7:4)+'" fill="'+(last?"#ffd93d":"#2f86e6")+'" stroke="currentColor" stroke-width="2"/>';
+  if(i%step==0||last)s+='<text x="'+X(i)+'" y="'+(Hh-12)+'" font-size="13" text-anchor="middle" fill="currentColor">'+x.d+'</text><text x="'+X(i)+'" y="'+(Y(x.p)-12)+'" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">'+x.p+'</text>'});
+ s+='</svg>';
+ var first=H[0].p,cur=S.price,ch=(cur/first-1)*100,up=ch>=0;
+ var h='<h2>FİYAT ARTIŞ GRAFİĞİ</h2><div class="card"><div class="sm">1 dönüm güncel fiyatı</div><div class="offer" style="font-size:26px">'+f(cur)+'</div><div style="color:'+(up?"#16a34a":"#e04444")+';font-weight:bold">'+(up?"▲ +":"▼ ")+ch.toFixed(1)+'% <span class="sm" style="font-weight:normal">başlangıçtan beri ('+f(first)+')</span></div></div>';
+ h+='<div class="card"><div class="wrap">'+s+'</div><div class="sm">Yatay: tarih · Dikey: 1 dönüm fiyatı (USDT)</div></div><div class="card"><div class="sm">Fiyat geçmişi</div>';
+ for(var j=H.length-1;j>=Math.max(0,H.length-10);j--){var d=j?H[j].p-H[j-1].p:0;h+='<div class="row"><span>'+H[j].d+'</span><span><b>'+f(H[j].p)+'</b> <span style="color:'+(d>=0?"#16a34a":"#e04444")+'">'+(j?(d>=0?"+":"")+d.toFixed(2):"başlangıç")+'</span></span></div>'}
+ return h+'</div>'}
+function adminView(){var h='<h2>ADMİN PANELİ</h2><div class="card"><div class="row"><span>Kazanılan komisyon</span><b>'+f(S.rev)+'</b></div><div class="row"><span>Komisyon oranı</span><b>%2 alış + %2 satış</b></div><div class="row"><span>Boş / kilitli arazi</span><b>'+unsold()+' / '+S.lands.filter(function(l){return l.locked}).length+'</b></div>';
+ h+='<div class="act">1 dönüm fiyatı: <input id="np" type="number" step="0.01" value="'+S.price+'"><button class="pri" onclick="setPrice()">GÜNCELLE</button></div></div>';
+ h+='<div class="card"><div class="sm">Demo araçları (test için):</div><div class="act"><button onclick="demoFill()">TÜM BOŞ ARAZİLERİ SAT</button><button onclick="demoOffer()">TEKLİF ÜRET</button><button onclick="addBal()">+500 USDT</button><button class="bad" onclick="resetAll()">SIFIRLA</button></div></div>';
+ h+='<div class="card"><div class="sm">Son işlemler</div>';S.tx.slice(0,8).forEach(function(t){h+='<div class="row sm">'+t+'</div>'});return h+'</div>'}
+function render(){document.getElementById("bal").textContent="💰 "+f(S.bal);
+ document.getElementById("nav").innerHTML=TABS.map(function(t){return'<button class="'+(tab==t[0]?"on":"")+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join("");
+ var v={map:mapView,sale:saleView,mine:mineView,offers:offersView,chart:chartView,admin:adminView};var m=document.querySelector(".mapwrap"),sx=m?m.scrollLeft:0,sy=m?m.scrollTop:0;document.getElementById("view").innerHTML=v[tab]();m=document.querySelector(".mapwrap");if(m){m.scrollLeft=sx;m.scrollTop=sy}tutDraw()}
+var T=-1,STEPS=[
+{t:"Hoş geldin! 👋 Pixel Arazi’de araziler USDT ile alınır, değerleri zamanla artar. Birlikte kısa bir tur atalım.",tab:"map"},
+{sel:"#bal",t:"Burası bakiyen. Demo için 1000 USDT ile başlıyorsun."},
+{sel:".t.s:not(.lock):not(.me):not(.oth)",t:"Yeşil kareler satılık boş arazilerdir (gri 🔒 olanlar kilitli). Birine dokun!",wait:"pick"},
+{sel:"#buyBtn",t:"Arazi fiyatı + %2 komisyon görünür. SATIN AL’a dokun!",wait:"buy"},
+{sel:"#nav button:nth-child(3)",t:"Harika, ilk araziin oldu! 🎉 Şimdi Arazilerim menüsüne dokun.",wait:"tab:mine"},
+{sel:"#view .card",t:"Burada arazilerini, alış fiyatını ve kâr/zararını görürsün. Fiyat artınca kârın büyür."},
+{sel:"#nav button:nth-child(2)",t:"Satılık Araziler: oyuncuların satışa koyduğu arazileri ve fiyatlarını burada görürsün.",tab:"sale"},
+{sel:"#nav button:nth-child(4)",t:"Teklifler: başkalarının arazine verdiği teklifleri burada kabul veya reddedersin.",tab:"offers"},
+{sel:"#nav button:nth-child(5)",t:"Grafik: arazi fiyatının zaman içindeki artışını izlersin.",tab:"chart"},
+{sel:"#nav button:nth-child(6)",t:"Admin: site sahibi fiyatı buradan belirler ve kazandığı komisyonu görür.",tab:"admin"},
+{t:"Hepsi bu! 🌾 Rehberi istediğin zaman sağ üstteki ❓ REHBER ile tekrar açabilirsin.",tab:"map"}];
+function tutGo(i){if(i>=STEPS.length)return tutEnd();T=i;var s=STEPS[i];if(s.tab){tab=s.tab;if(s.tab=="map")sel=null}render();window.scrollTo(0,0);tutDraw()}
+function tutEnd(){T=-1;try{localStorage.setItem("pa_tut","1")}catch(e){}render()}
+function tutDraw(){var o=document.getElementById("tut");if(T<0){o.style.display="none";return}o.style.display="block";
+ var s=STEPS[T],el=s.sel?document.querySelector(s.sel):null,d=document.getElementById("tdim"),h=document.getElementById("thand"),b=document.getElementById("tbox"),top=false;
+ if(el){el.scrollIntoView({block:"center"});var r=el.getBoundingClientRect();d.style.left=(r.left-4)+"px";d.style.top=(r.top-4)+"px";d.style.width=(r.width+8)+"px";d.style.height=(r.height+8)+"px";
+  h.style.display="block";h.style.left=(r.left+r.width/2-15)+"px";h.style.top=(r.bottom+6)+"px";top=r.top>innerHeight/2}
+ else{d.style.left="50%";d.style.top="50%";d.style.width="0";d.style.height="0";h.style.display="none"}
+ b.style.top=top?"calc(env(safe-area-inset-top,0px) + 8px)":"auto";b.style.bottom=top?"auto":"calc(env(safe-area-inset-bottom,0px) + 10px)";
+ b.innerHTML='<div class="px">ADIM '+(T+1)+'/'+STEPS.length+'</div><p style="margin:6px 0">'+s.t+'</p><div class="act" style="margin:0">'+(s.wait?'<b>👆 Dokunarak devam et</b>':'<button class="pri" onclick="tutGo(T+1)">İLERİ</button>')+'<button onclick="tutEnd()">ATLA</button></div>'}
+render();
+var seen=false;try{seen=localStorage.getItem("pa_tut")}catch(e){}
+if(!seen)tutGo(0);
+</script></body></html>
